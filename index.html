@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Pantalla informativa</title>
+  <!-- Recarga cada 300 s (5 min) para tomar cambios nuevos -->
+  <meta http-equiv="refresh" content="300">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; }
+  </style>
+  <script>
+    (function(){
+      // URL de la presentación publicada en modo "pub" (limpio, sin controles)
+      var base = "https://docs.google.com/presentation/d/e/2PACX-1vSW8m0Xoz8aySdEjN4uLeLAtz1-xBBIwEWWxDOpgAaOwGdOh6dULIj7K4PnM52lvrOz5H6FURZFh97s/pub?start=true&loop=true&delayms=5000&pli=1&slide=id.p";
+      // Agregamos un parámetro "ts" para romper caché en cada carga
+      function buildUrl(){
+        try {
+          var u = new URL(base);
+          u.searchParams.set('ts', Date.now().toString());
+          return u.toString();
+        } catch (e) {
+          // Fallback si URL no es soportada por el navegador
+          return base + (base.indexOf('?')>-1 ? '&' : '?') + 'ts=' + Date.now();
+        }
+      }
+      // Redirige ahora
+      location.replace(buildUrl());
+    })();
+  </script>
+</head>
+<body>
+  <noscript>
+    <p style="color:#fff;font:16px/1.4 sans-serif;padding:20px">
+      JavaScript está deshabilitado. Abrí la presentación aquí:
+      <a style="color:#fff;text-decoration:underline" href="https://docs.google.com/presentation/d/e/2PACX-1vSW8m0Xoz8aySdEjN4uLeLAtz1-xBBIwEWWxDOpgAaOwGdOh6dULIj7K4PnM52lvrOz5H6FURZFh97s/pub?start=true&loop=true&delayms=5000&pli=1&slide=id.p">
+        Ver presentación
+      </a>
+    </p>
+  </noscript>
+</body>
+</html>
